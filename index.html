@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Цитаты</title>
+  <link rel="icon" href="Иконка">
+  <script>
+    /* Применяем сохранённую тему до отрисовки — чтобы не было «мигания» светлой темы */
+    (function () {
+      try {
+        var raw = localStorage.getItem('quotes_theme');
+        if (!raw) return;
+        var theme = JSON.parse(raw);
+        if (theme && theme !== 'auto' && ['light', 'dark', 'sepia', 'ocean'].indexOf(theme) !== -1) {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) { /* тихо игнорируем */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div class="header-row">
+        <h1>Цитаты</h1>
+        <button id="themeBtn" class="theme-btn" type="button" aria-label="Сменить тему" title="Сменить тему">🌗</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </header>
+
+    <!-- Цитата дня -->
+    <section class="card daily" aria-labelledby="daily-title">
+      <h2 id="daily-title">Цитата дня</h2>
+      <p id="dailyText" class="daily-text">Загрузка…</p>
+      <p id="dailyAuthor" class="author"></p>
+    </section>
+
+    <!-- Основная цитата -->
+    <section class="card" aria-labelledby="random-title">
+      <h2 id="random-title" class="sr-only">Случайная цитата</h2>
+
+      <div id="categories" class="chips" role="group" aria-label="Категории"></div>
+
+      <figure id="quoteCard" class="quote-card">
+        <blockquote id="quoteText" class="quote-text" aria-live="polite">Загрузка цитаты…</blockquote>
+        <figcaption id="quoteAuthor" class="author"></figcaption>
+      </figure>
+
+      <div class="actions">
+        <button id="newQuote" class="primary" type="button">Новая цитата</button>
+        <button id="favBtn" class="icon-btn" type="button" aria-label="Добавить в избранное" title="В избранное">♡</button>
+        <button id="shareBtn" class="icon-btn" type="button" aria-label="Поделиться" title="Поделиться">⤴</button>
+      </div>
+
+      <div id="shareMenu" class="share-menu" hidden>
+        <a id="shareTelegram" target="_blank" rel="noopener">Telegram</a>
+        <a id="shareWhatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="shareX" target="_blank" rel="noopener">X</a>
+        <a id="shareVk" target="_blank" rel="noopener">VK</a>
+        <button id="copyBtn" type="button">Копировать</button>
+      </div>
+    </section>
+
+    <!-- Поиск -->
+    <section class="card" aria-labelledby="search-title">
+      <h2 id="search-title">Поиск</h2>
+      <div class="field">
+        <label for="search">Имя автора или слово из цитаты</label>
+        <input id="search" type="search" placeholder="Например: Einstein или life" autocomplete="off" />
+      </div>
+      <ul id="searchResults" class="list"></ul>
+    </section>
+
+    <!-- Избранное -->
+    <section class="card" aria-labelledby="fav-title">
+      <div class="card-head">
+        <h2 id="fav-title">Избранное</h2>
+        <button id="clearFav" class="ghost" type="button">Очистить</button>
+      </div>
+      <ul id="favList" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
