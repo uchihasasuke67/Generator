@@ -4,7 +4,7 @@
 
 ## 🔗 Презентация и дизайн проекта
 
-- **Презентация:** [Посмотреть презентацию](#)
+- **Презентация:** [Посмотреть презентацию](https://drive.google.com/file/d/1VQMXeIkqP3UZAoDf7gOn4t2aeHDzcqgz/view?usp=sharing)
 - **Figma:** [Посмотреть дизайн проекта](https://www.figma.com/design/Z1FUCi0YTCqUUQfb3kUziu/Quotes?node-id=0-1&t=WoCYuVJg1FGMgvA9-1)
 
 ## ✨ Ключевые возможности
