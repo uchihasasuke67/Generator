@@ -32,7 +32,7 @@
 
 1. **Склонируйте репозиторий:**
    ```bash
-   git clone <ССЫЛКА_НА_РЕПОЗИТОРИЙ>
+   git clone <https://github.com/uchihasasuke67/Generator>
    ```
 
 2. **Перейдите в папку проекта:**
