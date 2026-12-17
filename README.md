@@ -32,12 +32,12 @@
 
 1. **Склонируйте репозиторий:**
    ```bash
-   git clone <https://github.com/uchihasasuke67/Generator>
+   git clone https://github.com/uchihasasuke67/Generator
    ```
 
 2. **Перейдите в папку проекта:**
    ```bash
-   cd <Generator>
+   cd Generator
    ```
 
 3. **Запустите приложение:**
